@@ -7,8 +7,8 @@ assignment and what to do when you change a test.
 
 - Each test file belongs to one part. Each part is worth fixed points:
   **A 2 · B 11 · C-isPalindrome 4 · C-execute 3 (20 total)**. A student earns
-  a part's points times the fraction of its tests they pass, rounded to a whole
-  number (halves round up). To change the points, edit the `PARTS` block at the
+  a part's points times the fraction of its tests they pass, rounded DOWN to a whole
+  number, so failing even one test in a part costs at least 1 point. To change the points, edit the `PARTS` block at the
   top of `grading/score.py`, then sync (below).
 - Students can run `python3 grading/score.py` in their Codespace and see the
   same numbers you will.

@@ -68,25 +68,27 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual(points(report), {
             "Part A - results": (3, 5, 1, 2),          # 1.2  -> 1
             "Part B - play": (10, 13, 8, 11),          # 8.46 -> 8
-            "Part C - isPalindrome": (9, 10, 4, 4),    # 3.6  -> 4
+            "Part C - isPalindrome": (9, 10, 3, 4),    # 3.6  -> 3
             "Part C - execute": (0, 7, 0, 3),
         })
-        self.assertEqual(report.score, 13)
+        self.assertEqual(report.score, 12)
 
     def test_rounding_boundaries(self):
         report = score_fixture("rounding")
         self.assertEqual(points(report), {
-            "Part A - results": (1, 4, 1, 2),          # 0.5  -> 1 (halves up)
-            "Part B - play": (1, 2, 6, 11),            # 5.5  -> 6 (halves up)
-            "Part C - isPalindrome": (7, 16, 2, 4),    # 1.75 -> 2
+            "Part A - results": (1, 4, 0, 2),          # 0.5  -> 0 (rounds down)
+            "Part B - play": (1, 2, 5, 11),            # 5.5  -> 5 (rounds down)
+            "Part C - isPalindrome": (7, 16, 1, 4),    # 1.75 -> 1
             "Part C - execute": (1, 7, 0, 3),          # 0.43 -> 0
         })
 
     def test_part_points_edges(self):
-        self.assertEqual(score.part_points(2, 1, 4), 1)    # exactly .5 rounds up
-        self.assertEqual(score.part_points(2, 3, 4), 2)    # 1.5 -> 2
-        self.assertEqual(score.part_points(5, 1, 2), 3)    # 2.5 -> 3, where round() gives 2
-        self.assertEqual(score.part_points(3, 1, 6), 1)    # 0.5 -> 1
+        self.assertEqual(score.part_points(2, 1, 4), 0)    # 0.5 rounds down
+        self.assertEqual(score.part_points(2, 3, 4), 1)    # 1.5 -> 1
+        self.assertEqual(score.part_points(5, 1, 2), 2)    # 2.5 -> 2
+        self.assertEqual(score.part_points(3, 1, 6), 0)    # 0.5 -> 0
+        self.assertEqual(score.part_points(4, 9, 10), 3)   # 3.6 -> 3: one failed test costs a point
+        self.assertEqual(score.part_points(11, 12, 13), 10)  # 10.15 -> 10
         self.assertEqual(score.part_points(11, 0, 13), 0)
         self.assertEqual(score.part_points(4, 0, 0), 0)    # no tests ran: 0, no crash
 
@@ -140,10 +142,10 @@ class OutputTests(unittest.TestCase):
             --------------------------------------------
             Part A - results              3 / 5    1 / 2
             Part B - play               10 / 13   8 / 11
-            Part C - isPalindrome        9 / 10    4 / 4
+            Part C - isPalindrome        9 / 10    3 / 4
             Part C - execute              0 / 7    0 / 3
             --------------------------------------------
-            Total                       22 / 35  13 / 20
+            Total                       22 / 35  12 / 20
             """))
 
     def test_warnings_print_above_table(self):

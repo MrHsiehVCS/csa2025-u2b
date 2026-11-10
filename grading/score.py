@@ -8,7 +8,7 @@ Run from the project folder (in the Codespace terminal):
 It runs the Maven tests, reads the test reports, and prints a table like the
 one your teacher and TAs see. Each part is worth a fixed number of points
 (see PARTS below); you earn that part's points times the fraction of its tests
-you pass, rounded to a whole number (halves round up).
+you pass, rounded DOWN to a whole number.
 
 Other options (mostly for teachers):
 
@@ -34,7 +34,6 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
-from fractions import Fraction
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
@@ -124,13 +123,14 @@ def part_of(classname):
 
 
 def part_points(points, passed, total):
-    """round(points * passed / total) with halves rounding up; 0 when no tests ran.
+    """floor(points * passed / total); 0 when no tests ran.
 
-    Exact fractions, so 2 * 1/4 = 0.5 really rounds up (Python's round() wouldn't).
+    Rounding down means failing even one test in a part costs at least 1 point.
+    Integer division keeps it exact (no floating-point surprises).
     """
     if total == 0:
         return 0
-    return int(Fraction(points * passed, total) + Fraction(1, 2))
+    return (points * passed) // total
 
 
 def read_reports(reports_dir):

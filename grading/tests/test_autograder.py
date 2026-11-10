@@ -296,8 +296,8 @@ class ResultTests(AutograderTestBase):
         _, result = self.run_autograder({"FAKE_MVN_REPORTS": str(FIXTURES / "partial")})
         assert_valid_result(self, result)
         self.assertEqual([(t["score"], t["max-score"], t["passed"]) for t in result["tests"]],
-                         [(1, 2, False), (8, 11, False), (4, 4, False), (0, 3, False)])
-        self.assertEqual(result["score"], 13)
+                         [(1, 2, False), (8, 11, False), (3, 4, False), (0, 3, False)])
+        self.assertEqual(result["score"], 12)
 
     def test_metadata_from_environment(self):
         env = {**self.env, "CLASSROOM50_CLASSROOM": "csa-2025", "CLASSROOM50_ASSIGNMENT": "u2b",

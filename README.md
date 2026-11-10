@@ -338,7 +338,7 @@ Keep testing? (Y)es or (N)o: N
 | Part C - execute | 7 | 3 |
 | **Total** | **35** | **20** |
 
-For each part, you earn that part's points times the fraction of its tests you pass, rounded to a whole number (halves round up). For example, passing 10 of the 13 Part B tests earns 11 × 10/13 = 8.46, so **8 points**.
+For each part, you earn that part's points times the fraction of its tests you pass, **rounded down** to a whole number. Rounding down means that failing even one test in a part costs you at least 1 point. For example, passing 9 of the 10 Part C - isPalindrome tests earns 4 × 9/10 = 3.6, which rounds down to **3 points**, and passing 10 of the 13 Part B tests earns 11 × 10/13 = 8.46, so **8 points**.
 
 **Total: 30 points**
 
